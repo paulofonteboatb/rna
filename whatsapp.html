@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Pedido | RN Agropecuária</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #edf7ed, #d7ecd8);
+            color: #1f3b1f;
+        }
+
+        .pedido-page {
+            width: min(100%, 720px);
+            margin: 0 auto;
+        }
+
+        .pedido-card {
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 18px 45px rgba(34, 95, 34, 0.12);
+            padding: 2rem;
+        }
+
+        h1 {
+            margin: 0 0 0.75rem;
+            color: #225f22;
+            text-align: center;
+        }
+
+        .intro {
+            margin: 0 0 1.5rem;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .campos-obrigatorios {
+            margin-bottom: 1rem;
+            padding: 0.85rem 1rem;
+            background-color: #fff8e8;
+            border: 1px solid #e7cf8d;
+            border-radius: 6px;
+            color: #7a5b12;
+        }
+
+        label {
+            display: block;
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            margin-top: 0.35rem;
+            border: 1px solid #cfd9cf;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .telefone-grid {
+            display: grid;
+            grid-template-columns: 110px 1fr;
+            gap: 0.75rem;
+            align-items: end;
+        }
+
+        .telefone-grid label {
+            margin-top: 0;
+        }
+
+        .btn-enviar,
+        .btn-voltar {
+            display: inline-block;
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border: none;
+            border-radius: 999px;
+            text-decoration: none;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        .btn-enviar {
+            margin-top: 1.5rem;
+            background: #25d366;
+            color: #fff;
+        }
+
+        .btn-enviar:hover {
+            background: #1daa50;
+        }
+
+        .btn-voltar {
+            margin-top: 0.9rem;
+            background: #edf3ed;
+            color: #225f22;
+        }
+
+        .btn-voltar:hover {
+            background: #dbe9db;
+        }
+
+        .aviso-erro {
+            margin-top: 1rem;
+            padding: 0.9rem 1rem;
+            background-color: #fff2f2;
+            border: 1px solid #e2a8a8;
+            border-radius: 6px;
+            color: #a12626;
+            font-weight: 600;
+        }
+
+        @media (max-width: 640px) {
+            .pedido-card {
+                padding: 1.4rem;
+            }
+
+            .telefone-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="pedido-page">
+        <section class="pedido-card">
+            <h1>Finalizar Pedido</h1>
+            <p class="intro">Preencha os dados do pedido para continuar e abrir o WhatsApp com a mensagem pronta.</p>
+
+            <div class="campos-obrigatorios">
+                <strong>Campos obrigatórios:</strong> nome, telefone, produto e quantidade.
+            </div>
+
+            <form id="pedido-form">
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
+
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" placeholder="Digite seu e-mail">
+
+                <div class="telefone-grid">
+                    <div>
+                        <label for="ddd">DDD</label>
+                        <input type="tel" id="ddd" name="ddd" inputmode="numeric" maxlength="2" pattern="[0-9]{2}" placeholder="37" required>
+                    </div>
+
+                    <div>
+                        <label for="telefone">Telefone</label>
+                        <input type="tel" id="telefone" name="telefone" inputmode="tel" maxlength="10" placeholder="99999 9999" required>
+                    </div>
+                </div>
+
+                <label for="produto">Produto desejado</label>
+                <select id="produto" name="produto" required>
+                    <option value="">Selecione um produto</option>
+                    <option value="Milho (saca de 50kg)">Milho (saca de 50kg)</option>
+                    <option value="Fubá fino (saca de 50kg)">Fubá fino (saca de 50kg)</option>
+                    <option value="Fubá canjica (saca de 50kg)">Fubá canjica (saca de 50kg)</option>
+                    <option value="Farelo de soja (saca de 50kg)">Farelo de soja (saca de 50kg)</option>
+                    <option value="Concentrado especial da empresa (saca de 50kg)">Concentrado especial da empresa (saca de 50kg)</option>
+                    <option value="Sal comum (saca de 25kg)">Sal comum (saca de 25kg)</option>
+                    <option value="Sal proteinado mineral (saca de 30kg)">Sal proteinado mineral (saca de 30kg)</option>
+                    <option value="Ração de postura (sacas de 40kg e 20kg)">Ração de postura (sacas de 40kg e 20kg)</option>
+                    <option value="Ração pré-inicial (sacas de 40kg e 20kg)">Ração pré-inicial (sacas de 40kg e 20kg)</option>
+                    <option value="Ração inicial (sacas de 40kg e 20kg)">Ração inicial (sacas de 40kg e 20kg)</option>
+                </select>
+
+                <label for="quantidade">Quantidade</label>
+                <input type="number" id="quantidade" name="quantidade" min="1" placeholder="Informe a quantidade" required>
+
+                <label for="mensagem">Mensagem adicional</label>
+                <textarea id="mensagem" name="mensagem" rows="4" placeholder="Ex.: informar endereço de entrega, horário ou observações"></textarea>
+
+                <button type="submit" class="btn-enviar">Enviar para WhatsApp</button>
+            </form>
+
+            <a class="btn-voltar" href="index.html">Voltar para a página inicial</a>
+        </section>
+    </main>
+
+    <script defer src="js/model.js?v=banco-sqlite-1"></script>
+    <script defer src="js/view.js?v=banco-sqlite-1"></script>
+    <script defer src="js/controller.js?v=banco-sqlite-1"></script>
+</body>
+</html>

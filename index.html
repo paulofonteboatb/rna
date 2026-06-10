@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RN Agropecuária</title>
+    <link rel="stylesheet" href="style.css?v=banco-sqlite-1">
+</head>
+<body class="site-page">
+    <header id="topo">
+        <nav class="top-nav" aria-label="Menu principal">
+            <a href="#topo">Início</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#produto">Destaque</a>
+            <a href="#produtos-categorias-area">Produtos</a>
+            <a href="#produtos">Lista de produtos</a>
+            <a href="whatsapp.html">Comprar</a>
+        </nav>
+        <h1>RN Agropecuária</h1>
+        <p>Especializada em rações de alta qualidade</p>
+    </header>
+
+    <main>
+        <section id="sobre">
+            <img src="./Gemini_Generated_Image_dncy0rdncy0rdncy.png" alt="Logo RN Agropecuária" class="logo">
+            <h2>Sobre Nós</h2>
+            <h3>RN Agropecuária</h3>
+            <p>Fundada em 2012, a RN Agropecuária nasceu com o compromisso de oferecer à região um atendimento diferenciado, voltado a todos os públicos, especialmente ao produtor rural. Desde o início, nosso propósito sempre foi claro: disponibilizar produtos de alta qualidade que contribuam diretamente para o melhor desempenho e produtividade no campo.</p>
+            <p>Ao longo dos anos, construímos uma trajetória sólida baseada na confiança, credibilidade e excelência. Trabalhamos com as melhores marcas do mercado, oferecendo rações e insumos cuidadosamente selecionados, garantindo resultados superiores para nossos clientes.</p>
+            <p>Com o crescimento constante e a proximidade com os produtores da região, identificamos a necessidade de inovação. Foi então que desenvolvemos nosso próprio proteinado proteico, um produto que rapidamente se destacou no mercado por proporcionar alto desempenho na produção de leite, gerando resultados expressivos e maior rentabilidade para os produtores.</p>
+            <p>Hoje, esse proteinado é o grande destaque da RN Agropecuária, sendo nosso produto mais vendido e um dos principais responsáveis pelo reconhecimento da empresa em toda a região. Nossa dedicação e compromisso nos levaram a conquistar posição de destaque no mercado, tornando-nos referência em vendas e qualidade no setor agropecuário.</p>
+            <p>Atualmente, a RN Agropecuária é reconhecida como uma empresa confiável e parceira dos produtores rurais de Pitangui e região, sempre buscando inovação, qualidade e excelência no atendimento.</p>
+        </section>
+
+        <section id="produto">
+            <h2>Nosso Produto Principal</h2>
+            <p>O concentrado proteico da RN Agropecuária é formulado com ingredientes de alta qualidade, ricos em proteínas essenciais para o desenvolvimento e manutenção do gado leiteiro. Sua fórmula inovadora garante uma digestão eficiente e um aumento significativo na produção de leite.</p>
+            <p>Clientes da nossa região têm relatado excelentes resultados, tornando-o um produto de referência no mercado local.</p>
+        </section>
+
+        <section id="produtos">
+            <h2>Lista dos Nossos Produtos</h2>
+            <ul id="produtos-lista"></ul>
+        </section>
+
+        <section id="produtos-categorias-area" class="produtos-categorias-titulo" aria-labelledby="produtos-categorias-titulo">
+            <h2 id="produtos-categorias-titulo">Produtos</h2>
+        </section>
+
+        <div id="produtos-categorias" aria-label="Produtos separados por categoria"></div>
+    </main>
+
+    <section id="contato">
+        <h2>Finalizar Pedido</h2>
+        <p>Quando estiver pronto para fechar a compra, siga para a página de finalização do pedido.</p>
+        <div class="campos-obrigatorios">
+            <strong>Na próxima página</strong> você vai preencher nome, telefone, produto e quantidade para enviar tudo pelo WhatsApp.
+        </div>
+        <a class="btn-enviar btn-finalizar-pagina" href="whatsapp.html">Ir para Finalizar Pedido</a>
+    </section>
+
+    <div id="image-modal">
+        <img id="image-modal-content" alt="Produto ampliado">
+    </div>
+
+    <section class="whatsapp-rodape" aria-label="Contato pelo WhatsApp">
+        <a class="whatsapp-link" href="https://wa.me/5537999162067" target="_blank" rel="noopener noreferrer" aria-label="Abrir WhatsApp da RN Agropecuária">
+            <svg class="whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M16.02 3.2c-7.05 0-12.78 5.7-12.78 12.72 0 2.4.68 4.72 1.95 6.74l-2.07 6.14 6.39-2.03a12.86 12.86 0 0 0 6.51 1.77c7.05 0 12.78-5.7 12.78-12.72S23.07 3.2 16.02 3.2Zm0 22.98c-2.08 0-4.01-.62-5.64-1.68l-.43-.28-3.45 1.1 1.12-3.32-.3-.46a10.16 10.16 0 0 1-1.72-5.62c0-5.72 4.68-10.36 10.42-10.36 5.75 0 10.42 4.64 10.42 10.36 0 5.72-4.67 10.26-10.42 10.26Zm5.77-7.67c-.31-.15-1.84-.91-2.13-1.01-.29-.11-.5-.16-.71.15-.21.31-.82 1-.99 1.21-.18.21-.36.23-.67.08-.31-.15-1.31-.48-2.5-1.54-.92-.82-1.55-1.84-1.73-2.15-.18-.31-.02-.48.13-.63.14-.14.31-.36.46-.53.15-.18.21-.31.31-.52.1-.21.05-.39-.03-.54-.08-.15-.71-1.7-.97-2.33-.25-.61-.51-.52-.71-.53h-.6c-.21 0-.54.08-.82.39-.28.31-1.07 1.04-1.07 2.54s1.1 2.95 1.25 3.15c.15.21 2.16 3.3 5.24 4.62.73.31 1.3.5 1.74.64.73.23 1.4.2 1.93.12.59-.09 1.84-.75 2.1-1.47.26-.72.26-1.34.18-1.47-.08-.13-.28-.21-.59-.36Z"/>
+            </svg>
+            <span>Chamar no WhatsApp</span>
+        </a>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 RN Agropecuária. Todos os direitos reservados.</p>
+    </footer>
+
+    <script defer src="js/model.js?v=banco-sqlite-1"></script>
+    <script defer src="js/view.js?v=banco-sqlite-1"></script>
+    <script defer src="js/controller.js?v=banco-sqlite-1"></script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administracao - RN Agropecuaria</title>
+    <link rel="stylesheet" href="style.css?v=banco-sqlite-1">
+</head>
+<body class="admin-page">
+    <section class="admin-login" id="admin-login">
+        <div class="admin-login-card">
+            <div class="admin-login-head">
+                <img src="./Gemini_Generated_Image_dncy0rdncy0rdncy.png" alt="Logo RN Agropecuaria" class="admin-login-logo">
+                <h1>Area privada</h1>
+                <p>Digite a senha para acessar a administracao.</p>
+            </div>
+
+            <form id="admin-login-form" class="admin-login-panel">
+                <h2>Acessar admin</h2>
+                <label for="admin-password">Senha</label>
+                <div class="admin-password-row">
+                    <input type="password" id="admin-password" name="admin-password" autocomplete="current-password" required>
+                    <button type="button" class="admin-btn admin-password-toggle" data-toggle-password="#admin-password" aria-label="Mostrar senha">
+                        <span aria-hidden="true">&#128065;</span>
+                        <span class="sr-only">Mostrar senha</span>
+                    </button>
+                </div>
+                <button type="submit" class="btn-enviar">Entrar</button>
+                <p id="admin-login-error" class="admin-login-error" aria-live="polite"></p>
+            </form>
+
+            <button type="button" id="admin-password-open" class="admin-btn admin-password-open">Mudar senha</button>
+
+            <form id="admin-password-form" class="admin-password-form">
+                <h2 id="admin-password-title">Salvar senha</h2>
+                <label for="admin-old-password" id="admin-old-password-label">Senha antiga</label>
+                <div class="admin-password-row" id="admin-old-password-row">
+                    <input type="password" id="admin-old-password" name="admin-old-password" autocomplete="current-password">
+                    <button type="button" class="admin-btn admin-password-toggle" data-toggle-password="#admin-old-password" aria-label="Mostrar senha antiga">
+                        <span aria-hidden="true">&#128065;</span>
+                        <span class="sr-only">Mostrar senha antiga</span>
+                    </button>
+                </div>
+
+                <label for="admin-new-password">Nova senha</label>
+                <div class="admin-password-row">
+                    <input type="password" id="admin-new-password" name="admin-new-password" autocomplete="new-password" required>
+                    <button type="button" class="admin-btn admin-password-toggle" data-toggle-password="#admin-new-password" aria-label="Mostrar nova senha">
+                        <span aria-hidden="true">&#128065;</span>
+                        <span class="sr-only">Mostrar nova senha</span>
+                    </button>
+                </div>
+
+                <label for="admin-confirm-password">Confirmar nova senha</label>
+                <div class="admin-password-row">
+                    <input type="password" id="admin-confirm-password" name="admin-confirm-password" autocomplete="new-password" required>
+                    <button type="button" class="admin-btn admin-password-toggle" data-toggle-password="#admin-confirm-password" aria-label="Mostrar confirmacao da senha">
+                        <span aria-hidden="true">&#128065;</span>
+                        <span class="sr-only">Mostrar confirmacao da senha</span>
+                    </button>
+                </div>
+
+                <button type="submit" class="admin-btn">Salvar senha</button>
+                <p id="admin-password-status" class="admin-login-error" aria-live="polite"></p>
+            </form>
+        </div>
+    </section>
+
+    <header id="topo" class="admin-hero admin-private">
+        <nav class="top-nav" aria-label="Menu principal">
+            <a href="admin.html">Admin</a>
+            <a href="#admin-tabs">Abas</a>
+        </nav>
+        <img src="./Gemini_Generated_Image_dncy0rdncy0rdncy.png" alt="Logo RN Agropecuaria" class="admin-logo">
+        <h1>Administracao</h1>
+        <p>Gerencie produtos, precos e disponibilidade</p>
+    </header>
+
+    <main class="admin-main admin-private">
+        <div class="admin-tabs" id="admin-tabs" role="tablist" aria-label="Areas da administracao">
+            <button type="button" class="admin-tab is-active" id="admin-products-tab" data-admin-tab="products" role="tab" aria-selected="true" aria-controls="admin-products-panel">Produtos</button>
+            <button type="button" class="admin-tab" id="admin-code-tab" data-admin-tab="code" role="tab" aria-selected="false" aria-controls="admin-code-panel">Codigo</button>
+        </div>
+
+        <div class="admin-tab-panel" id="admin-products-panel" data-admin-panel="products" role="tabpanel" aria-labelledby="admin-products-tab">
+            <section class="admin-section">
+                <h2>Adicionar produto</h2>
+                <form id="admin-product-form" class="admin-form">
+                    <label for="titulo">Nome do produto</label>
+                    <input type="text" id="titulo" name="titulo" placeholder="Ex.: Racao bovina 40kg" required>
+
+                    <label for="preco">Preco</label>
+                    <input type="text" id="preco" name="preco" placeholder="Ex.: 89,90">
+
+                    <label for="categoria">Categoria</label>
+                    <select id="categoria" name="categoria" required></select>
+
+                    <label for="imagem">Imagem</label>
+                    <input type="text" id="imagem" name="imagem" placeholder="Ex.: ./produto.jpg">
+                    <div class="admin-image-picker">
+                        <input type="file" id="imagem-arquivo" name="imagem-arquivo" accept="image/*,application/pdf,.pdf">
+                        <button type="button" id="imagem-arquivo-btn" class="admin-btn">Escolher imagem do computador</button>
+                        <span id="imagem-arquivo-nome">Nenhuma imagem escolhida</span>
+                    </div>
+                    <img id="imagem-preview" class="admin-image-preview" alt="">
+
+                    <label for="alt">Texto da imagem</label>
+                    <input type="text" id="alt" name="alt" placeholder="Ex.: Saca de racao bovina">
+
+                    <label for="descricao">Descricao curta</label>
+                    <textarea id="descricao" name="descricao" rows="3" placeholder="Descricao que aparece no card" required></textarea>
+
+                    <label for="detalhes">Detalhes</label>
+                    <textarea id="detalhes" name="detalhes" rows="3" placeholder="Informacoes adicionais" required></textarea>
+
+                    <label class="admin-check">
+                        <input type="checkbox" id="destaque" name="destaque">
+                        Produto em destaque
+                    </label>
+
+                    <button type="submit" class="btn-enviar">Adicionar produto</button>
+                </form>
+            </section>
+
+            <section class="admin-section">
+                <div class="admin-title-row">
+                    <h2>Produtos cadastrados</h2>
+                    <div class="admin-title-actions">
+                        <button type="button" id="admin-export-products" class="admin-btn admin-btn-edit">Baixar produtos.json</button>
+                        <button type="button" id="admin-reset" class="admin-btn admin-btn-off">Restaurar originais</button>
+                    </div>
+                </div>
+                <p class="admin-muted">Com o servidor Python ligado, as alteracoes sao salvas no banco de dados. O botao produtos.json fica como copia de seguranca para hospedagens estaticas.</p>
+                <div id="admin-products" class="admin-products"></div>
+            </section>
+        </div>
+
+        <div class="admin-tab-panel" id="admin-code-panel" data-admin-panel="code" role="tabpanel" aria-labelledby="admin-code-tab" hidden>
+            <section class="admin-section" id="admin-code-section">
+                <div class="admin-title-row">
+                    <div>
+                        <h2>Modificar codigo</h2>
+                        <p class="admin-muted">Edite arquivos do site, salve um rascunho no navegador e baixe o arquivo pronto para enviar para a hospedagem.</p>
+                    </div>
+                    <a class="admin-btn admin-btn-link" href="index.html" target="_blank" rel="noopener noreferrer">Ver site</a>
+                </div>
+
+                <div class="admin-code-alert">
+                    Por seguranca, uma pagina estatica nao consegue alterar os arquivos hospedados diretamente. Depois de baixar o arquivo editado, envie ele no painel da hospedagem ou no repositorio usado para publicar o site.
+                </div>
+
+                <div class="admin-code-tools">
+                    <label for="admin-code-file">Arquivo</label>
+                    <select id="admin-code-file">
+                        <option value="index.html">index.html</option>
+                        <option value="style.css">style.css</option>
+                        <option value="whatsapp.html">whatsapp.html</option>
+                        <option value="admin.html">admin.html</option>
+                        <option value="js/model.js">js/model.js</option>
+                        <option value="js/view.js">js/view.js</option>
+                        <option value="js/controller.js">js/controller.js</option>
+                    </select>
+
+                    <button type="button" id="admin-code-load" class="admin-btn">Abrir arquivo</button>
+                    <button type="button" id="admin-code-save-draft" class="admin-btn admin-btn-edit">Salvar rascunho</button>
+                    <button type="button" id="admin-code-download" class="admin-btn">Baixar alterado</button>
+                    <button type="button" id="admin-code-clear-draft" class="admin-btn admin-btn-off">Apagar rascunho</button>
+                </div>
+
+                <label class="admin-code-label" for="admin-code-editor">Codigo do arquivo</label>
+                <textarea id="admin-code-editor" class="admin-code-editor" spellcheck="false" placeholder="Escolha um arquivo e clique em Abrir arquivo"></textarea>
+                <p id="admin-code-status" class="admin-code-status" aria-live="polite"></p>
+            </section>
+        </div>
+
+    </main>
+
+    <footer class="admin-private">
+        <p>&copy; 2026 RN Agropecuaria. Todos os direitos reservados.</p>
+    </footer>
+
+    <script defer src="js/model.js?v=banco-sqlite-1"></script>
+    <script defer src="js/view.js?v=banco-sqlite-1"></script>
+    <script defer src="js/controller.js?v=banco-sqlite-1"></script>
+</body>
+</html>
